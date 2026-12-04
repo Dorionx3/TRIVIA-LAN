@@ -22,6 +22,7 @@ Ejecutar: `python juego.py` y `python game_logic.py`
 | Flujo de partida | `juego.py` (líneas 16–79) | Se tradujo el ciclo de 4 rondas, el control de turnos y la acumulación de puntajes a Python. |
 | Validación de jugada | `game_logic.py` (líneas X–Y) / `juego.py` (líneas 45–52) | Se tradujo el ciclo que repite la solicitud mientras la respuesta no sea válida (adaptado de opciones A–D a 1–4 en el juego). |
 | Fin de partida | `game_logic.py` (líneas X–Y) / `juego.py` (líneas 71–78) | Se tradujeron las condiciones `if/elif/else` para evaluar rondas y puntajes y mostrar: gana Jugador 1, gana Jugador 2, empate o la partida continúa. |
+#Cambios (fase 4)
 
 ## Video explicativo
 
