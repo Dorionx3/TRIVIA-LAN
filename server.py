@@ -1,13 +1,12 @@
 
 
-if __name__ == "__main__":
-    main()#A LA COMPUTADORA "SERVER" SE UNIRA EL CLIENTE, Y POR EL MOMENTO DECIimport socket
+import socket
 
 HOST = "0.0.0.0"
 PUERTO = 5000
 SEP = "|"
 
-# Mismas preguntas y respuestas correctas de logica.py
+
 PREGUNTAS = [
     ("¿Capital de Ecuador?", ["1. Lima", "2. Quito", "3. Bogotá", "4. Cali"], 2),
     ("¿2 + 2 * 2?", ["1. 8", "2. 4", "3. 6", "4. 2"], 3),
@@ -42,32 +41,32 @@ def ip_local():
 
 def jugar(connection_stream):
     """Una partida completa: J1 = servidor, J2 = cliente."""
-    # RF-02: Inicializar estado
+   
     puntaje_j1 = 0
     puntaje_j2 = 0
     turno = 1
     ronda = 1
 
-    # RF-03: Ciclo de turnos (termina cuando ronda > 4)
+   
     while ronda <= 4:
         texto, opciones, correcta = PREGUNTAS[ronda - 1]
 
-        # Se envía la pregunta al cliente (aunque sea turno de J1)
+       
         enviar(connection_stream, "PREGUNTA", ronda, turno, texto, *opciones)
         print(f"\nTurno J{turno} - P{ronda}: {texto}")
         print("  " + "  ".join(opciones))
 
-        # RF-04: Validar jugada
+        
         jugada_valida = 0
         while jugada_valida != 1:
             if turno == 1:
-                # Jugada del servidor (J1) por teclado
+               
                 try:
                     respuesta = int(input("Respuesta (1-4):\n"))
                 except ValueError:
                     respuesta = 0
             else:
-                # Jugada del cliente (J2) por el socket
+                
                 print("Esperando jugada de J2...")
                 mensaje = recibir(connection_stream)
                 try:
@@ -82,7 +81,7 @@ def jugar(connection_stream):
                 if turno == 2:
                     enviar(connection_stream, "INVALIDA")
 
-        # RF-06: Actualizar puntaje
+        
         acierto = 0
         if respuesta == correcta:
             acierto = 1
@@ -96,10 +95,10 @@ def jugar(connection_stream):
 
         print(f"Marcador -> J1: {puntaje_j1} | J2: {puntaje_j2}")
 
-        # Se envía el resultado al cliente
+        
         enviar(connection_stream, "RESULTADO", turno, acierto, correcta, puntaje_j1, puntaje_j2)
 
-        # RF-07: Alternar turno
+       
         if turno == 1:
             turno = 2
         else:
@@ -107,7 +106,7 @@ def jugar(connection_stream):
 
         ronda = ronda + 1
 
-    # RF-08: Decidir ganador o empate
+    
     if puntaje_j1 > puntaje_j2:
         ganador = "J1"
         print("Ganador: Jugador 1")
@@ -121,7 +120,7 @@ def jugar(connection_stream):
     enviar(connection_stream, "FIN", puntaje_j1, puntaje_j2, ganador)
 
 
-# RF-01: Inicializar menú
+
 opcion_menu = 0
 
 while opcion_menu != 2:
