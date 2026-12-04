@@ -45,9 +45,10 @@ Ejecutar: `python juego.py` y `python game_logic.py`
 | `procesar(linea)` | `cliente.py` | Una línea de texto recibida del servidor | Nada (`None`) | Flujo de partida, Validación de jugada y Fin de partida |
 | `revisar_cola()` | `cliente.py` | Nada | Nada (`None`) | — |
 
-## Video explicativo
+## Videos explicativos
 
-https://drive.google.com/file/d/1krxVkkH-Kb53wqS7RvWPEJXij7kwRf9b/view?usp=sharing
+https://drive.google.com/file/d/1krxVkkH-Kb53wqS7RvWPEJXij7kwRf9b/view?usp=sharing #FASE 3
+https://drive.google.com/file/d/1HpW-5pyvkl7Ngq878mQYbm4eQywUbSHr/view?usp=sharing #FASE 4
 
 ## Licencia
 
