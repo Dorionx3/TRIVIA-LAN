@@ -22,7 +22,28 @@ Ejecutar: `python juego.py` y `python game_logic.py`
 | Flujo de partida | `juego.py` (líneas 16–79) | Se tradujo el ciclo de 4 rondas, el control de turnos y la acumulación de puntajes a Python. |
 | Validación de jugada | `game_logic.py` (líneas X–Y) / `juego.py` (líneas 45–52) | Se tradujo el ciclo que repite la solicitud mientras la respuesta no sea válida (adaptado de opciones A–D a 1–4 en el juego). |
 | Fin de partida | `game_logic.py` (líneas X–Y) / `juego.py` (líneas 71–78) | Se tradujeron las condiciones `if/elif/else` para evaluar rondas y puntajes y mostrar: gana Jugador 1, gana Jugador 2, empate o la partida continúa. |
-#Cambios (fase 4)
+# Cambios (fase 4)
+| Función | Archivo | Recibe | Devuelve | Diagrama de la Fase 2 |
+| :--- | :--- | :--- | :--- | :--- |
+| `enviar(stream, *campos)` | `servidor.py` | El canal de salida y los campos del mensaje | Nada (`None`) | — |
+| `recibir(canal_entrada)` | `servidor.py` | El canal de entrada | Lista de campos del mensaje (`list[str]`) | — |
+| `ip_local()` | `servidor.py` | Nada | La IP de la red local (`str`) | — |
+| `jugar(connection_stream)` | `servidor.py` | El canal de conexión con el cliente | Nada (`None`) | Flujo de partida, Validación de jugada y Fin de partida |
+| Bloque principal (sin función) | `servidor.py` | Nada | Nada | Menú principal |
+| `limpiar_pantalla()` | `cliente.py` | Nada | Nada (`None`) | — |
+| `enviar(*campos)` | `cliente.py` | Los campos del mensaje | Nada (`None`) | — |
+| `escuchar(sock, cola)` | `cliente.py` | El socket y la cola de mensajes | Nada (`None`) | — |
+| `cerrar_conexion()` | `cliente.py` | Nada | Nada (`None`) | — |
+| `mostrar_conexion()` | `cliente.py` | Nada | Nada (`None`) | Menú principal |
+| `conectar()` | `cliente.py` | Nada (lee la IP del cuadro de texto) | Nada (`None`) | Menú principal |
+| `construir_pantalla_juego()` | `cliente.py` | Nada | Nada (`None`) | Flujo de partida |
+| `actualizar_marcador()` | `cliente.py` | Nada (usa el estado de los puntajes) | Nada (`None`) | Flujo de partida |
+| `responder(opcion_elegida)` | `cliente.py` | La opción elegida (`str`, "1" a "4") | Nada (`None`) | Flujo de partida |
+| `desbloquear()` | `cliente.py` | Nada | Nada (`None`) | Flujo de partida |
+| `mostrar_resultado_final(p1, p2, ganador)` | `cliente.py` | Puntaje de J1, puntaje de J2 y el ganador | Nada (`None`) | Fin de partida |
+| `mostrar_error(texto)` | `cliente.py` | El mensaje de error (`str`) | Nada (`None`) | — |
+| `procesar(linea)` | `cliente.py` | Una línea de texto recibida del servidor | Nada (`None`) | Flujo de partida, Validación de jugada y Fin de partida |
+| `revisar_cola()` | `cliente.py` | Nada | Nada (`None`) | — |
 
 ## Video explicativo
 
