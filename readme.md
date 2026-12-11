@@ -1,6 +1,6 @@
 # Trivia LAN - Proyecto Integrador
 
-Juego de trivia multijugador en Python (modo local y en red LAN mediante cliente-servidor) para la asignatura Lógica de Programación (UIDE), Fase 3.
+Juego de trivia multijugador en Python con interfaz gráfica (`tkinter`) y conexión en red local LAN mediante `sockets` (además de modo un jugador), desarrollado para la asignatura Lógica de Programación (UIDE).
 
 ## Integrantes
 
@@ -12,42 +12,38 @@ Sebastian Leiva
 
 Tener instalado Python 3.
 Abrir la terminal en la carpeta del proyecto.
-Ejecutar: `python juego.py` y `python game_logic.py`
+Ejecutar: `python "juego final.py"`
+
+*(Nota: Si se juega en modo LAN entre dos computadoras, ambas deben estar en la misma red local. El Jugador 1 selecciona **Crear Sala LAN**, comparte la IP mostrada en pantalla y el Jugador 2 selecciona **Unirse a Sala LAN** ingresando esa IP).*
 
 ## Relación entre diagramas (Fase 2) y código
 
-| Diagrama / Parte de la Fase 2 | Archivo y líneas | Qué cambió |
+| Diagrama / Parte de la Fase 2 | Función / Ubicación en `juego final.py` | Qué cambió |
 | :--- | :--- | :--- |
-| Menú principal | `juego.py` (líneas 1–15 y 81–91) | Se implementó el ciclo `while True` hasta elegir Salir y se agregaron las opciones MULTIPLAYER y SINGLEPLAYER. |
-| Flujo de partida | `juego.py` (líneas 16–79) | Se tradujo el ciclo de 4 rondas, el control de turnos y la acumulación de puntajes a Python. |
-| Validación de jugada | `game_logic.py` (líneas X–Y) / `juego.py` (líneas 45–52) | Se tradujo el ciclo que repite la solicitud mientras la respuesta no sea válida (adaptado de opciones A–D a 1–4 en el juego). |
-| Fin de partida | `game_logic.py` (líneas X–Y) / `juego.py` (líneas 71–78) | Se tradujeron las condiciones `if/elif/else` para evaluar rondas y puntajes y mostrar: gana Jugador 1, gana Jugador 2, empate o la partida continúa. |
-# Cambios (fase 4)
-| Función | Archivo | Recibe | Devuelve | Diagrama de la Fase 2 |
-| :--- | :--- | :--- | :--- | :--- |
-| `enviar(stream, *campos)` | `servidor.py` | El canal de salida y los campos del mensaje | Nada (`None`) | — |
-| `recibir(canal_entrada)` | `servidor.py` | El canal de entrada | Lista de campos del mensaje (`list[str]`) | — |
-| `ip_local()` | `servidor.py` | Nada | La IP de la red local (`str`) | — |
-| `jugar(connection_stream)` | `servidor.py` | El canal de conexión con el cliente | Nada (`None`) | Flujo de partida, Validación de jugada y Fin de partida |
-| Bloque principal (sin función) | `servidor.py` | Nada | Nada | Menú principal |
-| `limpiar_pantalla()` | `cliente.py` | Nada | Nada (`None`) | — |
-| `enviar(*campos)` | `cliente.py` | Los campos del mensaje | Nada (`None`) | — |
-| `escuchar(sock, cola)` | `cliente.py` | El socket y la cola de mensajes | Nada (`None`) | — |
-| `cerrar_conexion()` | `cliente.py` | Nada | Nada (`None`) | — |
-| `mostrar_conexion()` | `cliente.py` | Nada | Nada (`None`) | Menú principal |
-| `conectar()` | `cliente.py` | Nada (lee la IP del cuadro de texto) | Nada (`None`) | Menú principal |
-| `construir_pantalla_juego()` | `cliente.py` | Nada | Nada (`None`) | Flujo de partida |
-| `actualizar_marcador()` | `cliente.py` | Nada (usa el estado de los puntajes) | Nada (`None`) | Flujo de partida |
-| `responder(opcion_elegida)` | `cliente.py` | La opción elegida (`str`, "1" a "4") | Nada (`None`) | Flujo de partida |
-| `desbloquear()` | `cliente.py` | Nada | Nada (`None`) | Flujo de partida |
-| `mostrar_resultado_final(p1, p2, ganador)` | `cliente.py` | Puntaje de J1, puntaje de J2 y el ganador | Nada (`None`) | Fin de partida |
-| `mostrar_error(texto)` | `cliente.py` | El mensaje de error (`str`) | Nada (`None`) | — |
-| `procesar(linea)` | `cliente.py` | Una línea de texto recibida del servidor | Nada (`None`) | Flujo de partida, Validación de jugada y Fin de partida |
-| `revisar_cola()` | `cliente.py` | Nada | Nada (`None`) | — |
+| Menú principal | `mostrar_menu()` | Se reemplazó el ciclo de consola por una interfaz gráfica con botones ovalados para elegir entre Crear Sala LAN (J1), Unirse a Sala LAN (J2), Singleplayer y Salir. |
+| Flujo de partida | `iniciar_juego()`, `cargar_pregunta()`, `contar_tiempo()` | Se implementó el ciclo de 4 rondas con temporizador de 10 segundos por pregunta, control de turnos alternados en modo LAN y actualización de puntajes en pantalla. |
+| Validación de jugada | `responder()` y enlace `<Key>` | Se controló el bloqueo de botones tras responder o al acabarse el tiempo, evitando clics dobles, respuestas fuera de turno o teclas distintas a `1`–`4`. |
+| Fin de partida | `mostrar_resultado()` | Se evaluaron los puntajes finales mediante condiciones `if/elif/else` para determinar si gana el Jugador 1, gana el Jugador 2, hay empate o mostrar el puntaje en Singleplayer. |
 
-FASE V
+## Estructura de funciones (Versión Final)
 
-
+| Función / Clase | Recibe | Devuelve | Diagrama de la Fase 2 |
+| :--- | :--- | :--- | :--- |
+| `BotonOvalado` (clase) | Contenedor padre, texto, dimensiones, comando y colores | Un widget personalizado en `Canvas` con forma de píldora | — |
+| `ip_local()` | Nada | La dirección IPv4 en la red local (`str`) | — |
+| `enviar_mensaje(*campos)` | Los campos del mensaje a transmitir | Nada (`None`) | — |
+| `escuchar_red()` | Nada | Nada (`None`) | Flujo de partida |
+| `crear_sala_j1()` | Nada | Nada (`None`) | Menú principal |
+| `pantalla_unirse_j2()` | Nada | Nada (`None`) | Menú principal |
+| `limpiar_pantalla()` | Nada | Nada (`None`) | — |
+| `mostrar_menu()` | Nada | Nada (`None`) | Menú principal |
+| `iniciar_juego(modo_elegido)` | El modo de juego (`"J1"`, `"J2"` o `"SINGLEPLAYER"`) | Nada (`None`) | Flujo de partida |
+| `construir_pantalla_juego()` | Nada | Nada (`None`) | Flujo de partida |
+| `actualizar_marcador()` | Nada (lee los puntajes y turno desde `ESTADO`) | Nada (`None`) | Flujo de partida |
+| `contar_tiempo()` | Nada | Nada (`None`) | Flujo de partida |
+| `cargar_pregunta()` | Nada | Nada (`None`) | Flujo de partida |
+| `responder(opcion_elegida, vino_de_red)` | La opción elegida (`"0"` a `"4"`) y si proviene del socket | Nada (`None`) | Validación de jugada |
+| `mostrar_resultado()` | Nada | Nada (`None`) | Fin de partida |
 
 ## Videos explicativos
 
@@ -61,5 +57,5 @@ Este proyecto usa la licencia MIT. El texto completo está en el archivo `LICENS
 ## Declaración de autoría y créditos
 
 El diseño de los diagramas en RAPTOR (ubicados en `diseno/`) y la programación en Python fueron realizados por los integrantes del equipo.
-Se utilizó únicamente la librería estándar de Python 3.
+Se utilizó únicamente la librería estándar de Python 3 (`tkinter`, `socket`, `threading`, `os`). *(Opcionalmente soporta Pillow si se incluye una imagen de fondo personalizada).*
 Uso de IA: Se utilizó Gemini como apoyo para revisar la estructura del repositorio, verificar la traducción de los diagramas a Python y redactar este `README.md`. Todo el código y las pruebas fueron revisados y adaptados por el equipo.
