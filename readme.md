@@ -49,6 +49,7 @@ Ejecutar: `python "juego final.py"`
 
 https://drive.google.com/file/d/1krxVkkH-Kb53wqS7RvWPEJXij7kwRf9b/view?usp=sharing #FASE 3
 https://drive.google.com/file/d/1HpW-5pyvkl7Ngq878mQYbm4eQywUbSHr/view?usp=sharing #FASE 4
+https://drive.google.com/file/d/18xNkkmKHIvL7ZEg_F-dQ7ix2OSiXf0hb/view?usp=sharing #FASE 5
 
 ## Licencia
 
